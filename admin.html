@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - PRO_DASH</title>
+    <style>
+        :root {
+            --main-color: #054a7c;
+            --accent-color: #083f6b;
+            --text-color: #ffffff;
+            --bg-color: #f5faff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background-color: var(--bg-color);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            width: 100%;
+            padding: 15px 30px;
+            background-color: var(--main-color);
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        header .logo {
+            width: 95px;
+            position: absolute;
+            left: 30px;
+            filter: brightness(1.5);
+            transform: scale(1.15);
+            transition: transform 0.4s ease-in-out;
+        }
+
+        header .logo:hover {
+            transform: scale(1.25);
+        }
+
+        header h1 {
+            font-size: 2em;
+            letter-spacing: 1px;
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .container {
+            max-width: 1000px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeIn 0.8s forwards ease;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--main-color);
+            margin-bottom: 20px;
+        }
+
+        input,
+        select,
+        button,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        button {
+            background-color: var(--main-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        .tabs {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .tabs button {
+            width: auto;
+            display: inline-block;
+            margin: 0 10px;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .tabs button.active {
+            background-color: var(--main-color);
+            color: white;
+        }
+
+        /* ===== PROJECT CARDS ===== */
+        .project-card {
+            background: linear-gradient(135deg, #f1f7ff, #e9f0ff);
+            border-left: 6px solid var(--main-color);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(6, 89, 144, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.3s;
+            opacity: 0;
+            animation: slideIn 0.6s forwards ease;
+        }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+        }
+
+        .project-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 16px rgba(6, 89, 144, 0.25);
+        }
+
+        .project-info {
+            flex: 1;
+            padding-right: 15px;
+        }
+
+        .project-info h3 {
+            margin-top: 0;
+            color: var(--main-color);
+        }
+
+        .project-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .project-info a:hover {
+            text-decoration: underline;
+        }
+
+        .project-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid var(--accent-color);
+            background-color: #f0f6ff;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-buttons {
+            margin-top: 10px;
+        }
+
+        .card-buttons button {
+            width: auto;
+            padding: 8px 15px;
+            margin-right: 8px;
+            border-radius: 6px;
+        }
+
+        .card-buttons .delete {
+            background-color: #b40000;
+        }
+
+        .card-buttons .delete:hover {
+            background-color: #e00000;
+        }
+
+        .image-preview {
+            width: 100%;
+            height: 200px;
+            border: 2px dashed var(--accent-color);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-color);
+            background-color: #f7faff;
+            font-size: 14px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .image-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            width: 100%;
+            background-color: var(--main-color);
+            color: var(--text-color);
+            text-align: center;
+            padding: 15px 0;
+            font-size: 0.9em;
+            margin-top: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <img src="logo.png" alt="PRO_DASH Logo" class="logo" />
+        <h1>PRO_DASH - Admin Panel</h1>
+    </header>
+
+    <div class="container" id="loginContainer">
+        <h2>Welcome, Admin</h2>
+        <div id="loginForm">
+            <input type="text" id="username" placeholder="Username" />
+            <input type="password" id="password" placeholder="Password" />
+            <button onclick="login()">Login</button>
+        </div>
+    </div>
+
+    <div class="container" id="adminPanel" style="display: none">
+        <div class="tabs">
+            <button id="addTab" class="active" onclick="showTab('add')">Add Project</button>
+            <button id="listTab" onclick="showTab('list')">View Projects</button>
+        </div>
+
+        <!-- ADD PROJECT FORM -->
+        <form id="addProjectForm" onsubmit="addProject(event)">
+            <select id="school" required>
+                <option value="">Select School</option>
+                <option value="Cairo">Cairo</option>
+                <option value="Alexandria">Alexandria</option>
+                <option value="Assiut">Assiut</option>
+            </select>
+            <select id="grade" required>
+                <option value="">Select Grade</option>
+                <option value="first">First Year</option>
+                <option value="second">Second Year</option>
+                <option value="third">Third Year</option>
+            </select>
+            <input type="text" id="studentName" placeholder="Student Name" required />
+            <input type="text" id="projectName" placeholder="Project Name" required />
+            <select id="category" required>
+                <option value="">Select Category</option>
+                <option value="Software">Software</option>
+                <option value="Hardware">Hardware</option>
+            </select>
+            <textarea id="description" placeholder="Description" required></textarea>
+            <input type="url" id="github" placeholder="GitHub Link" required />
+
+            <label class="image-preview" id="imagePreview" for="imageInput">
+                Click to upload project image 📸
+            </label>
+            <input type="file" id="imageInput" accept="image/*" style="display: none" />
+            <button type="submit">Add Project</button>
+        </form>
+
+        <div id="projectList" style="display: none"></div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 PRO_DASH | All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        let uploadedImage = "";
+
+        function login() {
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+
+            if (username === "admin" && password === "1234") {
+                document.getElementById("loginContainer").style.display = "none";
+                const panel = document.getElementById("adminPanel");
+                panel.style.display = "block";
+                panel.style.opacity = 0;
+                panel.style.transform = "translateY(40px)";
+                setTimeout(() => {
+                    panel.style.transition = "all 0.8s ease";
+                    panel.style.opacity = 1;
+                    panel.style.transform = "translateY(0)";
+                }, 100);
+                loadProjects();
+                showTab("add");
+            } else {
+                alert("Invalid username or password!");
+            }
+        }
+
+        function showTab(tab) {
+            const addForm = document.getElementById("addProjectForm");
+            const listDiv = document.getElementById("projectList");
+            const addTab = document.getElementById("addTab");
+            const listTab = document.getElementById("listTab");
+
+            if (tab === "add") {
+                addForm.style.display = "block";
+                listDiv.style.display = "none";
+                addTab.classList.add("active");
+                listTab.classList.remove("active");
+            } else {
+                addForm.style.display = "none";
+                listDiv.style.display = "block";
+                addTab.classList.remove("active");
+                listTab.classList.add("active");
+                loadProjects();
+            }
+        }
+
+        document.getElementById("imageInput").addEventListener("change", function (e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (evt) {
+                    uploadedImage = evt.target.result;
+                    const preview = document.getElementById("imagePreview");
+                    preview.innerHTML = `<img src="${uploadedImage}" alt="Project Image">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        function loadProjects() {
+            const projectList = document.getElementById("projectList");
+            projectList.innerHTML = "";
+            let projects = JSON.parse(localStorage.getItem("projects") || "[]");
+
+            if (projects.length === 0) {
+                projectList.innerHTML = "<p style='text-align:center; color:#666;'>No projects added yet.</p>";
+                return;
+            }
+
+            projects.forEach((proj, index) => {
+                const card = document.createElement("div");
+                card.className = "project-card";
+                card.innerHTML = `
+          <div class="project-info">
+            <h3>${proj.projectName}</h3>
+            <p><strong>Student:</strong> ${proj.studentName}</p>
+            <p><strong>School:</strong> ${proj.school}</p>
+            <p><strong>Grade:</strong> ${proj.grade}</p>
+            <p><strong>Category:</strong> ${proj.category}</p>
+            <p><strong>Description:</strong> ${proj.description}</p>
+            <p><strong>GitHub:</strong> <a href="${proj.github}" target="_blank">${proj.github}</a></p>
+
+            <div class="card-buttons">
+              <button onclick="editProject(${index})">Edit</button>
+              <button class="delete" onclick="deleteProject(${index})">Delete</button>
+            </div>
+          </div>
+          <div class="project-image">
+            ${proj.image
+                        ? `<img src="${proj.image}" alt="Project Image">`
+                        : `<img src="https://via.placeholder.com/120x120/065990/ffffff?text=No+Image">`
+                    }
+          </div>`;
+                projectList.appendChild(card);
+            });
+        }
+
+        function addProject(e) {
+            e.preventDefault();
+            const project = {
+                school: document.getElementById("school").value,
+                grade: document.getElementById("grade").value,
+                studentName: document.getElementById("studentName").value,
+                projectName: document.getElementById("projectName").value,
+                category: document.getElementById("category").value,
+                description: document.getElementById("description").value,
+                github: document.getElementById("github").value,
+                image: uploadedImage,
+            };
+            let projects = JSON.parse(localStorage.getItem("projects") || "[]");
+            projects.push(project);
+            localStorage.setItem("projects", JSON.stringify(projects));
+            document.getElementById("addProjectForm").reset();
+            document.getElementById("imagePreview").innerHTML = "Click to upload project image 📸";
+            uploadedImage = "";
+            alert("✅ Project added successfully!");
+        }
+
+        function deleteProject(index) {
+            let projects = JSON.parse(localStorage.getItem("projects") || "[]");
+            if (confirm("Are you sure you want to delete this project?")) {
+                projects.splice(index, 1);
+                localStorage.setItem("projects", JSON.stringify(projects));
+                loadProjects();
+            }
+        }
+
+        function editProject(index) {
+            localStorage.setItem("editIndex", index);
+            window.location.href = "edit.html";
+        }
+    </script>
+</body>
+
+</html>

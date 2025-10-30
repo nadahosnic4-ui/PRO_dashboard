@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects Showcase - PRO_DASH</title>
+    <style>
+        :root {
+            --main-color: #065990;
+            --accent-color: #31558e;
+            --text-color: #ffffff;
+            --bg-color: #f5f7fb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background-color: var(--bg-color);
+            color: #333;
+            min-height: 100vh;
+                }
+
+        /* ===== HEADER ===== */
+        header {
+            width: 100%;
+            padding: 15px 30px;
+            background-color: var(--main-color);
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: slideDown 0.8s ease forwards;
+        }
+
+        header .logo {
+            width: 70px;
+            position: absolute;
+            left: 30px;
+                        transform: scale(1.7);
+
+            filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.3)) brightness(1.2);
+            transition: transform 0.3s ease;
+        }
+
+        header .logo:hover {
+            transform: scale(1.4);
+        }
+
+        header h1 {
+            font-size: 2em;
+            letter-spacing: 1px;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            flex: 1;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container h2 {
+            color: var(--main-color);
+            margin-bottom: 20px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px 15px;
+            margin: 10px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--main-color);
+            outline: none;
+        }
+
+        /* ===== GRID ===== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            justify-content: center;
+            align-items: stretch;
+            padding: 20px 0;
+        }
+
+        /* ===== CARD ===== */
+        .project-card {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+            padding: 20px;
+            border: 2px solid var(--main-color);
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease;
+            position: relative;
+            animation: fadeSlideUp 0.8s ease forwards;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 12px 25px rgba(6, 89, 144, 0.25);
+            background-color: #eef6ff;
+        }
+
+        .category-icon {
+            font-size: 2rem;
+            position: absolute;
+            top: 15px;
+            right: 15px;
+        }
+
+        .image-wrapper {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover .image-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .project-card h4 {
+            margin: 8px 0;
+            color: var(--main-color);
+            font-size: 1.2rem;
+        }
+
+        .project-card p {
+            font-size: 0.9rem;
+            margin: 4px 0;
+            color: #444;
+            text-align: left;
+        }
+
+        .project-card a {
+            color: var(--main-color);
+            text-decoration: none;
+            word-break: break-all;
+            font-weight: 600;
+        }
+
+        .project-card a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background-color: var(--main-color);
+            color: var(--text-color);
+            text-align: center;
+            padding: 15px 0;
+            font-size: 0.9rem;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .projects-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <img src="logo.png" alt="PRO_DASH Logo" class="logo" />
+        <h1>PRO_DASH Projects</h1>
+    </header>
+
+    <div class="container">
+        <h2>Explore Student Projects 💡</h2>
+        <input type="text" id="searchInput" placeholder="Search by student or project name...">
+        <select id="categoryFilter">
+            <option value="">All Categories</option>
+            <option value="Software">Software</option>
+            <option value="Hardware">Hardware</option>
+        </select>
+
+        <div class="projects-grid" id="projectsContainer"></div>
+    </div>
+
+    <footer>
+        &copy; 2025 PRO_DASH | All Rights Reserved.
+    </footer>
+
+    <script>
+        const container = document.getElementById("projectsContainer");
+        const searchInput = document.getElementById("searchInput");
+        const categoryFilter = document.getElementById("categoryFilter");
+        const projects = JSON.parse(localStorage.getItem("projects") || "[]");
+
+        function getCategoryIcon(category) {
+            if (category === "Software") return "💻";
+            if (category === "Hardware") return "🔧";
+            return "📁";
+        }
+
+        function renderProjects(filteredProjects) {
+            container.innerHTML = "";
+            if (filteredProjects.length === 0) {
+                container.innerHTML = "<p style='text-align:center;color:#666;'>No projects found.</p>";
+            } else {
+                filteredProjects.forEach(p => {
+                    const card = document.createElement("div");
+                    card.className = "project-card";
+                    card.innerHTML = `
+            <div class="category-icon">${getCategoryIcon(p.category)}</div>
+            <div class="image-wrapper">
+              <img src="${p.image ? p.image : 'https://via.placeholder.com/300x180/065990/ffffff?text=No+Image'}" alt="Project Image">
+            </div>
+            <h4>${p.studentName}</h4>
+            <p><strong>Project:</strong> ${p.projectName}</p>
+            <p><strong>Category:</strong> ${p.category}</p>
+            <p><strong>Description:</strong> ${p.description}</p>
+            <p><strong>GitHub:</strong> <a href="${p.github}" target="_blank">${p.github}</a></p>
+          `;
+                    container.appendChild(card);
+                });
+            }
+        }
+
+        function filterProjects() {
+            const term = searchInput.value.toLowerCase();
+            const category = categoryFilter.value;
+            const filtered = projects.filter(p =>
+                (p.studentName.toLowerCase().includes(term) ||
+                    p.projectName.toLowerCase().includes(term)) &&
+                (category === "" || p.category === category)
+            );
+            renderProjects(filtered);
+        }
+
+        renderProjects(projects);
+        searchInput.addEventListener("input", filterProjects);
+        categoryFilter.addEventListener("change", filterProjects);
+    </script>
+</body>
+
+</html>

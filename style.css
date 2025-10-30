@@ -1,0 +1,180 @@
+body {
+    font-family: Arial;
+    background: #f9f9f9;
+    color: #003366;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.logo {
+    width: 120px;
+    margin-bottom: 10px;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    margin: 10px;
+    background-color: #6a1b9a;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: #4a148c;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    justify-content: center;
+}
+
+.card {
+    background: #e6f0ff;
+    border: 1px solid #003366;
+    padding: 15px;
+    border-radius: 10px;
+    width: 250px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    background: #cce0ff;
+}
+
+#detailsPanel button {
+    margin: 5px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #003366;
+    background: #135dcd;
+    cursor: pointer;
+}
+
+#detailsPanel button:hover {
+    background: #e18421;
+}
+
+
+
+
+
+
+
+/* ستايل عام للكونتينر */
+.container {
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 20px 30px;
+    background: #f9f9f9;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* اللوجو */
+.logo {
+    display: block;
+    margin: 0 auto 20px;
+    width: 120px;
+}
+
+/* العنوان */
+h1,
+h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Inputs و select */
+input[type="text"],
+input[type="password"],
+input[type="url"],
+select {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: 1.8px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box;
+}
+
+/* تأثير عند التركيز */
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="url"]:focus,
+select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    outline: none;
+}
+
+/* زرار اللوجين وزرار إضافة المشروع */
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #007bff;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-weight: 600;
+}
+
+/* تأثير عند تمرير الفأرة على الزر */
+button:hover {
+    box-shadow: 0 4px 12px #82beff;
+
+    background-color: #0056b3;
+}
+
+/* شكل الـ form */
+form {
+    margin-top: 15px;
+}
+
+/* رسائل الخطأ أو التنبيهات ممكن تضيفها بعدين */
+
+
+
+
+.card {
+    color: #ffffff;
+    cursor: pointer;
+    border: 2px solid #ccc;
+    padding: 35px;
+    margin: 40px auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    background-color: #0d437d;
+    transition: box-shadow 0.3s ease;
+    width: 25%;
+}
+
+.card:hover {
+    background-color: #0056b3;
+
+    box-shadow: 0 4px 12px #82beff;
+}

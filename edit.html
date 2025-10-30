@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Project - PRO_DASH</title>
+    <style>
+        :root {
+            --main-color: #065990;
+            --accent-color: #31558e;
+            --text-color: #ffffff;
+            --bg-color: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: var(--bg-color);
+            color: var(--main-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            width: 100%;
+            padding: 15px 30px;
+            background-color: var(--main-color);
+            color: var(--text-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: slideDown 0.8s ease forwards;
+        }
+
+        header .logo {
+            width: 70px;
+            height: auto;
+            filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.3)) brightness(1.2);
+            transition: transform 0.3s ease;
+            position: absolute;
+            left: 30px;
+            transform: scale(1.9);
+        }
+
+        header .logo:hover {
+            transform: scale(2.1);
+        }
+
+        header h1 {
+            font-size: 1.8em;
+            letter-spacing: 1px;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 100px;
+            border-radius: 14px;
+            box-shadow: 0 6px 25px rgba(6, 89, 144, 0.2);
+            animation: fadeUp 0.8s ease;
+        }
+
+        .container h2 {
+            text-align: center;
+            color: var(--main-color);
+            margin-bottom: 20px;
+        }
+
+        input,
+        select,
+        textarea,
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--main-color);
+            box-shadow: 0 0 5px rgba(6, 89, 144, 0.3);
+            outline: none;
+        }
+
+        button {
+            background-color: var(--main-color);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: var(--accent-color);
+            transform: scale(1.03);
+        }
+
+        .image-preview {
+            width: 100%;
+            height: 220px;
+            border: 2px dashed var(--main-color);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--main-color);
+            background-color: #f3f6fc;
+            font-size: 14px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .image-preview:hover {
+            background-color: #e8f0fb;
+        }
+
+        .image-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .btns {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .cancel {
+            background-color: #9e9e9e;
+        }
+
+        .cancel:hover {
+            background-color: #757575;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            width: 100%;
+            background-color: var(--main-color);
+            color: var(--text-color);
+            text-align: center;
+            padding: 15px;
+            margin-top: auto;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            animation: fadeIn 1.2s ease forwards 0.5s;
+        }
+
+        /* 🔹 Animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <img src="logo.png" alt="PRO_DASH Logo" class="logo" />
+        <h1>Edit Project</h1>
+    </header>
+
+    <div class="container">
+        <h2>✏️ Edit Project Details</h2>
+
+        <form id="editForm" onsubmit="saveChanges(event)">
+            <select id="school" required>
+                <option value="">Select School</option>
+                <option value="Cairo">Cairo</option>
+                <option value="Alexandria">Alexandria</option>
+                <option value="Assiut">Assiut</option>
+                <option value="Minya">Minya</option>
+                <option value="Qena">Qena</option>
+                <option value="Tanta">Tanta</option>
+                <option value="Sohag">Sohag</option>
+                <option value="Sharqia">Sharqia</option>
+            </select>
+
+            <select id="grade" required>
+                <option value="">Select Grade</option>
+                <option value="first">First Year</option>
+                <option value="second">Second Year</option>
+                <option value="third">Third Year</option>
+            </select>
+
+            <input type="text" id="studentName" placeholder="Student Name" required />
+            <input type="text" id="projectName" placeholder="Project Name" required />
+
+            <select id="category" required>
+                <option value="">Select Category</option>
+                <option value="Software">Software</option>
+                <option value="Hardware">Hardware</option>
+            </select>
+
+            <textarea id="description" placeholder="Description" required></textarea>
+            <input type="url" id="github" placeholder="GitHub Link" required />
+
+            <label class="image-preview" id="imagePreview" for="imageInput">
+                Click to change project image 💙
+            </label>
+            <input type="file" id="imageInput" accept="image/*" style="display: none" />
+
+            <div class="btns">
+                <button type="submit"> Save Changes</button>
+                <button type="button" class="cancel" onclick="cancelEdit()">❌ Cancel</button>
+            </div>
+        </form>
+    </div>
+
+    <footer>
+        © 2025 PRO_DASH | All Rights Reserved.
+    </footer>
+
+    <script>
+        let uploadedImage = "";
+        const index = localStorage.getItem("editIndex");
+        const projects = JSON.parse(localStorage.getItem("projects") || "[]");
+        const project = projects[index];
+
+        window.onload = function () {
+            if (!project) {
+                alert("⚠️ No project selected!");
+                window.location.href = "admin.html";
+                return;
+            }
+
+            document.getElementById("school").value = project.school;
+            document.getElementById("grade").value = project.grade;
+            document.getElementById("studentName").value = project.studentName;
+            document.getElementById("projectName").value = project.projectName;
+            document.getElementById("category").value = project.category;
+            document.getElementById("description").value = project.description;
+            document.getElementById("github").value = project.github;
+
+            if (project.image) {
+                document.getElementById("imagePreview").innerHTML = `<img src="${project.image}" alt="Project Image">`;
+                uploadedImage = project.image;
+            }
+        };
+
+        document.getElementById("imageInput").addEventListener("change", function (e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (evt) {
+                    uploadedImage = evt.target.result;
+                    document.getElementById("imagePreview").innerHTML = `<img src="${uploadedImage}" alt="Project Image">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        function saveChanges(e) {
+            e.preventDefault();
+            projects[index] = {
+                school: document.getElementById("school").value,
+                grade: document.getElementById("grade").value,
+                studentName: document.getElementById("studentName").value,
+                projectName: document.getElementById("projectName").value,
+                category: document.getElementById("category").value,
+                description: document.getElementById("description").value,
+                github: document.getElementById("github").value,
+                image: uploadedImage,
+            };
+
+            localStorage.setItem("projects", JSON.stringify(projects));
+            alert("✅ Project updated successfully!");
+            localStorage.removeItem("editIndex");
+            window.location.href = "admin.html";
+        }
+
+        function cancelEdit() {
+            if (confirm("❓ Are you sure you want to cancel your changes?")) {
+                window.location.href = "admin.html";
+            }
+        }
+    </script>
+</body>
+
+</html>

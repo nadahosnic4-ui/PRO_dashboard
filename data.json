@@ -1,0 +1,343 @@
+[
+    {
+        "school": "WE School Cairo",
+        "classes": [
+            {
+                "className": "1st Grade",
+                "students": [
+                    "Ahmed",
+                    "Mona",
+                    "Sara"
+                ],
+                "projects": [
+                    {
+                        "projectName": "Smart Robot",
+                        "category": "Software",
+                        "description": "Robot controlled by AI",
+                        "github": "https://github.com/example/smart-robot"
+                    }
+                ]
+            },
+            {
+                "className": "2nd Grade",
+                "students": [
+                    "Ali",
+                    "Laila",
+                    "Omar"
+                ],
+                "projects": [
+                    {
+                        "projectName": "AI App",
+                        "category": "Software",
+                        "description": "Mobile app using AI",
+                        "github": "https://github.com/example/ai-app"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "school": "WE School Alexandria",
+        "classes": [
+            {
+                "className": "3nd Grade",
+                "students": [
+                    "loka",
+                    "salma",
+                    "Omar"
+                ],
+                "projects": [
+                    {
+                        "projectName": "AI App",
+                        "category": "Software",
+                        "description": "Mobile app using AI",
+                        "github": "https://github.com/example/ai-app"
+                    }
+                ]
+            },
+            {
+                "className": "1st Grade",
+                "students": [
+                    "Hana",
+                    "Omar",
+                    "Yara"
+                ],
+                "projects": [
+                    {
+                        "projectName": "Solar Car",
+                        "category": "Hardware",
+                        "description": "Car powered by solar energy",
+                        "github": "https://github.com/example/solar-car"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "school": "WE School Giza",
+        "classes": [
+            {
+                "className": "1st Grade",
+                "students": [
+                    "Khaled",
+                    "Nada",
+                    "Sara"
+                ],
+                "projects": [
+                    {
+                        "projectName": "Smart Lamp",
+                        "category": "Hardware",
+                        "description": "Lamp controlled by mobile app",
+                        "github": "https://github.com/example/smart-lamp"
+                    }
+                ]
+            },{
+                "className": "2nd Grade",
+                "students": [
+                    "Ali",
+                    "Laila",
+                    "Omar"
+                ],
+                "projects": [
+                    {
+                        "projectName": "AI App",
+                        "category": "Software",
+                        "description": "Mobile app using AI",
+                        "github": "https://github.com/example/ai-app"
+                    }
+                ]
+            },{
+                "className": "3nd Grade",
+                "students": [
+                    "ahmed",
+                    "lolo",
+                    "besho"
+                ],
+                "projects": [
+                    {
+                        "projectName": "AI App",
+                        "category": "Software",
+                        "description": "Mobile app using AI",
+                        "github": "https://github.com/example/ai-app"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "school": "WE School Mansoura",
+        "classes": [
+            {
+                "className": "1st Grade",
+                "students": [
+                    "Mina",
+                    "Salma",
+                    "Tamer"
+                ],
+                "projects": [
+                    {
+                        "projectName": "AI Chatbot",
+                        "category": "Software",
+                        "description": "Chatbot for school website",
+                        "github": "https://github.com/example/ai-chatbot"
+                    }
+                ]
+            },{
+                "className": "2nd Grade",
+                "students": [
+                    "Ali",
+                    "Laila",
+                    "Omar"
+                ],
+                "projects": [
+                    {
+                        "projectName": "AI App",
+                        "category": "Software",
+                        "description": "Mobile app using AI",
+                        "github": "https://github.com/example/ai-app"
+                    }
+                ]
+            },{
+                "className": "3nd Grade",
+                "students": [
+                    "mona",
+                    "hesham",
+                    "Omar"
+                ],
+                "projects": [
+                    {
+                        "projectName": "AI App",
+                        "category": "Software",
+                        "description": "Mobile app using AI",
+                        "github": "https://github.com/example/ai-app"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "school": "WE School Mansoura",
+        "classes": [
+            {
+                "className": "3st Grade",
+                "students": [
+                    "Mina",
+                    "Salma",
+                    "Tamer"
+                ],
+                "projects": [
+                    {
+                        "projectName": "AI Chatbot",
+                        "category": "Software",
+                        "description": "Chatbot for school website",
+                        "github": "https://github.com/example/ai-chatbot"
+                    }
+                ]
+            },{
+                "className": "2nd Grade",
+                "students": [
+                    "Ali",
+                    "Laila",
+                    "Omar"
+                ],
+                "projects": [
+                    {
+                        "projectName": "AI App",
+                        "category": "Software",
+                        "description": "Mobile app using AI",
+                        "github": "https://github.com/example/ai-app"
+                    }
+                ]
+            },{
+                "className": "3nd Grade",
+                "students": [
+                    "Alia",
+                    "hala",
+                    "asmaa"
+                ],
+                "projects": [
+                    {
+                        "projectName": "AI App",
+                        "category": "Software",
+                        "description": "Mobile app using AI",
+                        "github": "https://github.com/example/ai-app"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "school": "WE School Mansoura",
+        "classes": [
+            {
+                "className": "3st Grade",
+                "students": [
+                    "Mina",
+                    "Salma",
+                    "Tamer"
+                ],
+                "projects": [
+                    {
+                        "projectName": "AI Chatbot",
+                        "category": "Software",
+                        "description": "Chatbot for school website",
+                        "github": "https://github.com/example/ai-chatbot"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "school": "WE School Mansoura",
+        "classes": [
+            {
+                "className": "2st Grade",
+                "students": [
+                    "alaa",
+                    "ahmed",
+                    "mohammed"
+                ],
+                "projects": [
+                    {
+                        "projectName": "AI Chatbot",
+                        "category": "Software",
+                        "description": "Chatbot for school website",
+                        "github": "https://github.com/example/ai-chatbot"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "school": "WE School Mansoura",
+        "classes": [
+            {
+                "className": "3st Grade",
+                "students": [
+                    "lamar",
+                    "radwa",
+                    "malak"
+                ],
+                "projects": [
+                    {
+                        "projectName": "AI Chatbot",
+                        "category": "Software",
+                        "description": "Chatbot for school website",
+                        "github": "https://github.com/example/ai-chatbot"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "school": "WE School qena",
+        "classes": [
+            {
+                "className": "1st Grade",
+                "students": [
+                    "nada",
+                    "menna",
+                    "malak"
+                ],
+                "projects": [
+                    {
+                        "projectName": "AI Chatbot",
+                        "category": "Software",
+                        "description": "Chatbot for school website",
+                        "github": "https://github.com/example/ai-chatbot"
+                    }
+                ]
+            },{
+                "className": "2nd Grade",
+                "students": [
+                    "Ali",
+                    "Laila",
+                    "Omar"
+                ],
+                "projects": [
+                    {
+                        "projectName": "AI App",
+                        "category": "Software",
+                        "description": "Mobile app using AI",
+                        "github": "https://github.com/example/ai-app"
+                    }
+                ]
+            },{
+                "className": "3nd Grade",
+                "students": [
+                    "Ali",
+                    "Laila",
+                    "Omar"
+                ],
+                "projects": [
+                    {
+                        "projectName": "AI App",
+                        "category": "Software",
+                        "description": "Mobile app using AI",
+                        "github": "https://github.com/example/ai-app"
+                    }
+                ]
+            }
+        ]
+    }
+]

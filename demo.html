@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - WE Project Hub</title>
+    <style>
+        body {
+            font-family: "Poppins", Arial, sans-serif;
+            background: linear-gradient(120deg, #f9f7fd, #fef7f7);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(106, 27, 154, 0.2);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            text-align: center;
+            color: #4a148c;
+        }
+
+        input,
+        select,
+        button,
+        textarea {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        button {
+            background-color: #4a148c;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #8e24aa;
+        }
+
+        .tabs {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .tabs button {
+            width: auto;
+            display: inline-block;
+            margin: 0 10px;
+            padding: 10px 20px;
+            font-weight: bold;
+            border-radius: 20px;
+        }
+
+        .tabs button.active {
+            background-color: #4a148c;
+        }
+
+        .tabs button:hover {
+            background-color: #862ef1d3;
+        }
+
+        /* كروت المشاريع */
+        .project-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #f3e5f5 0%, #ede7f6 100%);
+            border: 2px solid #ce93d8;
+            padding: 15px 20px;
+            border-radius: 14px;
+            margin: 15px 0;
+            box-shadow: 0 4px 10px rgba(106, 27, 154, 0.15);
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 16px rgba(106, 27, 154, 0.25);
+        }
+
+        .project-info {
+            flex: 1;
+            padding-right: 15px;
+        }
+
+        .project-info h3 {
+            margin-top: 0;
+            color: #4a148c;
+        }
+
+        .project-info p {
+            margin: 4px 0;
+            color: #444;
+        }
+
+        .project-info a {
+            color: #6a1b9a;
+            text-decoration: none;
+        }
+
+        .project-info a:hover {
+            text-decoration: underline;
+        }
+
+        .project-image {
+            flex-shrink: 0;
+            width: 100px;
+            height: 100px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 3px solid #ba68c8;
+            box-shadow: 0 0 10px rgba(186, 104, 200, 0.4);
+            background-color: #f8f0fc;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.3s;
+        }
+
+        .project-image img:hover {
+            transform: scale(1.05);
+        }
+
+        .card-buttons {
+            margin-top: 10px;
+        }
+
+        .card-buttons button {
+            width: auto;
+            margin-right: 10px;
+            padding: 8px 15px;
+            border-radius: 6px;
+            background-color: #7b1fa2;
+        }
+
+        .card-buttons button.delete {
+            background-color: #4a148c;
+        }
+
+        .card-buttons button.delete:hover {
+            background-color: #8e24aa;
+        }
+
+        /* رفع الصورة */
+        .image-preview {
+            width: 100%;
+            height: 200px;
+            border: 2px dashed #ba68c8;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8e24aa;
+            background-color: #f3e5f5;
+            font-size: 14px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .image-preview:hover {
+            background-color: #ede7f6;
+        }
+
+        .image-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .logo {
+            width: 70px;
+            display: block;
+            margin: 0 auto 10px auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <img src="logo.svg" alt="WE Project Hub Logo" class="logo">
+        <h4 style="text-align:center;">WE Project Hub</h4>
+
+        <h1>Admin Panel</h1>
+        <div id="loginForm">
+            <input type="text" id="username" placeholder="Username">
+            <input type="password" id="password" placeholder="Password">
+            <button onclick="login()">Login</button>
+        </div>
+
+        <div id="adminPanel" style="display:none;">
+            <div class="tabs">
+                <button id="addTab" class="active" onclick="showTab('add')">Add Project</button>
+                <button id="listTab" onclick="showTab('list')">View Projects</button>
+            </div>
+
+            <!-- فورم الإضافة -->
+            <form id="addProjectForm" onsubmit="addProject(event)">
+                <select id="school" required>
+                    <option value="">Select School</option>
+                    <option value="Cairo">Cairo</option>
+                    <option value="Alexandria">Alexandria</option>
+                    <option value="Assiut">Assiut</option>
+                    <option value="Minya">Minya</option>
+                    <option value="BNS">BNS</option>
+                    <option value="Tanta">Tanta</option>
+                    <option value="Sohag">Sohag </option>
+                    <option value="Qena">Qena </option>
+                    <option value="Sharqia">Sharqia</option>
+                </select>
+                <select id="grade" required>
+                    <option value="">Select Grade</option>
+                    <option value="first">First Year</option>
+                    <option value="second">Second Year</option>
+                    <option value="third">Third Year</option>
+                </select>
+                <input type="text" id="studentName" placeholder="Student Name" required>
+                <input type="text" id="projectName" placeholder="Project Name" required>
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Software">Software</option>
+                    <option value="Hardware">Hardware</option>
+                </select>
+                <textarea id="description" placeholder="Description" required></textarea>
+                <input type="url" id="github" placeholder="GitHub Link" required>
+
+                <label class="image-preview" id="imagePreview" for="imageInput">
+                    Click to upload project image 💜
+                </label>
+                <input type="file" id="imageInput" accept="image/*" style="display:none;">
+                <button type="submit">Add Project</button>
+            </form>
+
+            <div id="projectList" style="display:none;"></div>
+        </div>
+    </div>
+
+    <script>
+        let uploadedImage = "";
+
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            if (username === "admin" && password === "1234") {
+                document.getElementById('loginForm').style.display = "none";
+                document.getElementById('adminPanel').style.display = "block";
+                loadProjects();
+                showTab('add');
+            } else {
+                alert("⚠️ Invalid username or password!");
+            }
+        }
+
+        function showTab(tab) {
+            const addForm = document.getElementById('addProjectForm');
+            const listDiv = document.getElementById('projectList');
+            const addTab = document.getElementById('addTab');
+            const listTab = document.getElementById('listTab');
+
+            if (tab === 'add') {
+                addForm.style.display = 'block';
+                listDiv.style.display = 'none';
+                addTab.classList.add('active');
+                listTab.classList.remove('active');
+            } else {
+                addForm.style.display = 'none';
+                listDiv.style.display = 'block';
+                addTab.classList.remove('active');
+                listTab.classList.add('active');
+                loadProjects();
+            }
+        }
+
+        document.getElementById('imageInput').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (evt) {
+                    uploadedImage = evt.target.result;
+                    const preview = document.getElementById('imagePreview');
+                    preview.innerHTML = `<img src="${uploadedImage}" alt="Project Image">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        function loadProjects() {
+            const projectList = document.getElementById('projectList');
+            projectList.innerHTML = "";
+            let projects = JSON.parse(localStorage.getItem('projects') || "[]");
+            if (projects.length === 0) {
+                projectList.innerHTML = "<p style='text-align:center; color:#666;'>No projects added yet.</p>";
+                return;
+            }
+            projects.forEach((proj, index) => {
+                const card = document.createElement('div');
+                card.className = "project-card";
+                card.innerHTML = `
+        <div class="project-info">
+            <h3>${proj.projectName}</h3>
+            <p><strong> Student:</strong> ${proj.studentName}</p>
+            <p><strong> School:</strong> ${proj.school}</p>
+            <p><strong> Grade:</strong> ${proj.grade}</p>
+            <p><strong> Category:</strong> ${proj.category}</p>
+            <p><strong> Description:</strong> ${proj.description}</p>
+            <p><strong> GitHub:</strong> <a href="${proj.github}" target="_blank">${proj.github}</a></p>
+
+            <div class="card-buttons">
+            <button onclick="editProject(${index})"> Edit</button>
+            <button class="delete" onclick="deleteProject(${index})"> Delete</button>
+            </div>
+        </div>
+        <div class="project-image">
+            ${proj.image ? `<img src="${proj.image}" alt="Project Image">` :
+                        `<img src="https://via.placeholder.com/120x120/ba68c8/ffffff?text=No+Image">`}
+        </div>
+        `;
+                projectList.appendChild(card);
+            });
+        }
+
+        function addProject(e) {
+            e.preventDefault();
+            const project = {
+                school: document.getElementById('school').value,
+                grade: document.getElementById('grade').value,
+                studentName: document.getElementById('studentName').value,
+                projectName: document.getElementById('projectName').value,
+                category: document.getElementById('category').value,
+                description: document.getElementById('description').value,
+                github: document.getElementById('github').value,
+                image: uploadedImage
+            };
+            let projects = JSON.parse(localStorage.getItem('projects') || "[]");
+            projects.push(project);
+            localStorage.setItem('projects', JSON.stringify(projects));
+            document.getElementById('addProjectForm').reset();
+            document.getElementById('imagePreview').innerHTML = "Click to upload project image 💜";
+            uploadedImage = "";
+            alert("✅ Project added successfully!");
+        }
+
+        function deleteProject(index) {
+            let projects = JSON.parse(localStorage.getItem('projects') || "[]");
+
+            if (confirm("⚠️ Are you sure you want to delete this project?\nThis action cannot be undone.")) {
+                projects.splice(index, 1);
+                localStorage.setItem('projects', JSON.stringify(projects));
+                loadProjects();
+                alert("🗑️ Project deleted successfully!");
+            } else {
+                alert("❎ Deletion cancelled.");
+            }
+        }
+
+        function editProject(index) {
+            localStorage.setItem("editIndex", index);
+            window.location.href = "edit.html";
+        }
+    </script>
+</body>
+
+</html> صفحه الادمن ,
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects Showcase</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            background: linear-gradient(90deg, #5e35b1, #8e24aa);
+            color: white;
+            padding: 40px 20px 20px 20px;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        .header p {
+            margin-top: 10px;
+            font-size: 1.1rem;
+            color: #e0d7f1;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: -20px auto 40px auto;
+            padding: 20px;
+        }
+
+        /* Inputs */
+        input,
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #5e35b1;
+            outline: none;
+        }
+
+        /* Grid */
+        .projects-grid {
+            display: grid;
+            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        /* Card */
+        .project-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+            background-color: #f0f0ff;
+        }
+
+        .category-icon {
+            font-size: 2rem;
+            position: absolute;
+            top: 15px;
+            right: 15px;
+        }
+
+        /* Image */
+        .image-wrapper {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover .image-wrapper img {
+            transform: scale(1.05);
+        }
+
+        /* Text */
+        .project-card h4 {
+            margin: 5px 0;
+            color: #311b92;
+        }
+
+        .project-card p {
+            font-size: 0.9rem;
+            margin: 4px 0;
+            color: #333;
+        }
+
+        .project-card a {
+            color: #5e35b1;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .project-card a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>My Projects Showcase</h1>
+        <p>Explore all student projects, filter by category or search by name!</p>
+    </div>
+
+    <div class="container">
+        <input type="text" id="searchInput" placeholder="Search by student or project...">
+        <select id="categoryFilter">
+            <option value="">All Categories</option>
+            <option value="Software">Software</option>
+            <option value="Hardware">Hardware</option>
+        </select>
+
+        <div class="projects-grid" id="projectsContainer"></div>
+    </div>
+
+    <script>
+        const container = document.getElementById("projectsContainer");
+        const searchInput = document.getElementById("searchInput");
+        const categoryFilter = document.getElementById("categoryFilter");
+        const projects = JSON.parse(localStorage.getItem("projects") || "[]");
+
+        function getCategoryIcon(category) {
+            if (category === "Software") return "💻";
+            if (category === "Hardware") return "🔧";
+            return "";
+        }
+
+        function renderProjects(filteredProjects) {
+            container.innerHTML = "";
+            if (filteredProjects.length === 0) {
+                container.innerHTML = "<p style='text-align:center;color:#666;'>No projects found.</p>";
+            } else {
+                filteredProjects.forEach(p => {
+                    const card = document.createElement("div");
+                    card.className = "project-card";
+                    card.innerHTML = `
+                    <div class="category-icon">${getCategoryIcon(p.category)}</div>
+                    <div class="image-wrapper">
+                        <img src="${p.image ? p.image : 'https://via.placeholder.com/300x180/ba68c8/ffffff?text=No+Image'}" alt="Project Image">
+                    </div>
+                    <h4>${p.studentName}</h4>
+                    <p><strong>Project:</strong> ${p.projectName}</p>
+                    <p><strong>Category:</strong> ${p.category}</p>
+                    <p><strong>Description:</strong> ${p.description}</p>
+                    <p><strong>GitHub:</strong> <a href="${p.github}" target="_blank">${p.github}</a></p>
+                `;
+                    container.appendChild(card);
+                });
+            }
+        }
+
+        function filterProjects() {
+            const term = searchInput.value.toLowerCase();
+            const category = categoryFilter.value;
+            const filtered = projects.filter(p =>
+                (p.studentName.toLowerCase().includes(term) ||
+                    p.projectName.toLowerCase().includes(term)) &&
+                (category === "" || p.category === category)
+            );
+            renderProjects(filtered);
+        }
+
+        renderProjects(projects);
+        searchInput.addEventListener("input", filterProjects);
+        categoryFilter.addEventListener("change", filterProjects);
+    </script>
+
+</body>
+
+</html> صفحه السيرش ,
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student - WE Project Hub</title>
+    <style>
+        /* Reset أساسي */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7f4fb;
+            color: #222;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background-color: #6a1b9a;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        header img {
+            height: 50px;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            margin-left: 15px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        /* Grid الكروت */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        /* الكارد */
+        .card {
+            background-color: #ffffff;
+            border-radius: 20px;
+            padding: 20px 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(156, 39, 176, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px rgba(156, 39, 176, 0.2), 0 10px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h3 {
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #4a148c;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .card button {
+            background-color: #6a1b9a;
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            align-self: flex-start;
+            transition: all 0.3s ease;
+        }
+
+
+
+
+
+        .back-btn {
+            background-color: #6a1b9a;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .card button:hover {
+            background-color: #4a148c;
+            transform: scale(1.05);
+        }
+
+        .card-icon {
+            font-size: 40px;
+            color: #6a1b9a;
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #6a1b9a;
+            color: white;
+            text-align: center;
+            padding: 20px 10px;
+            font-size: 0.9rem;
+        }
+
+        /* ريسبونسف */
+        @media (max-width: 1024px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div style="display:flex; align-items:center;">
+            <img src="logo.svg" alt="WE Project Hub Logo">
+            <h1>WE Project Hub</h1>
+        </div>
+    </header>
+    <!-- Container -->
+    <div class="container">
+        <div class="page-header">
+            <h2 style="padding-bottom: 2%;" id="pageTitle">Choose Your School </h2>
+            <button class="back-btn" onclick="history.back()">← Back</button>
+            <button class="back-btn" onclick="goToSearch()">🔍 Search All Projects</button>
+
+        </div>
+        <div class="students-grid" id="studentsContainer"></div>
+    </div>
+
+    <script>
+        function goToSearch() {
+            window.location.href = "search.html";
+        }
+
+        function chooseGrade(school) {
+            localStorage.setItem("selectedSchool", school);
+            window.location.href = "grades.html";
+        }
+    </script>
+    <script>
+        const schools = [
+            { name: "WE School - Cairo", governorate: "Cairo" },
+            { name: "WE School - Alexandria", governorate: "Alexandria" },
+            { name: "WE School - Assiut", governorate: "Assiut" },
+            { name: "WE School - Minya", governorate: "Minya" },
+            { name: "WE School - BNS", governorate: "BNS" },
+            { name: "WE School - Tanta", governorate: "Tanta" },
+            { name: "WE School - Sohag", governorate: "Sohag" },
+            { name: "WE School - Qena", governorate: "Qena" },
+            { name: "WE School - Sharqia", governorate: "Sharqia" }
+        ];
+
+        // نخزنهم في LocalStorage عند تحميل الصفحة
+        localStorage.setItem('schoolsData', JSON.stringify(schools));
+
+        function goToSearch() {
+            window.location.href = "search.html";
+        }
+    </script>
+
+
+    <!-- Container -->
+    <div class="container">
+        <div class="cards">
+            <div class="card">
+                <div class="card-icon"></div>
+                <h3>WE School - Cairo</h3>
+                <p><strong>Governorate:</strong> Cairo</p>
+                <button onclick="chooseGrade('Cairo')">Explore Grades</button>
+            </div>
+            <div class="card">
+                <div class="card-icon"></div>
+                <h3>WE School - Alexandria</h3>
+                <p><strong>Governorate:</strong> Alexandria</p>
+                <button onclick="chooseGrade('Alexandria')">Explore Grades</button>
+            </div>
+            <div class="card">
+                <div class="card-icon"></div>
+                <h3>WE School - Assiut</h3>
+                <p><strong>Governorate:</strong> Assiut</p>
+                <button onclick="chooseGrade('Assiut')">Explore Grades</button>
+            </div>
+            <div class="card">
+                <div class="card-icon"></div>
+                <h3>WE School - Minya</h3>
+                <p><strong>Governorate:</strong> Minya</p>
+                <button onclick="chooseGrade('Minya')">Explore Grades</button>
+            </div>
+            <div class="card">
+                <div class="card-icon"></div>
+                <h3>WE School - BNS</h3>
+                <p><strong>Governorate:</strong> BNS</p>
+                <button onclick="chooseGrade('BNS')">Explore Grades</button>
+            </div>
+            <div class="card">
+                <div class="card-icon"></div>
+                <h3>WE School - Tanta</h3>
+                <p><strong>Governorate:</strong> Tanta</p>
+                <button onclick="chooseGrade('Tanta')">Explore Grades</button>
+            </div>
+            <div class="card">
+                <div class="card-icon"></div>
+                <h3>WE School - Sohag</h3>
+                <p><strong>Governorate:</strong> Sohag </p>
+                <button onclick="chooseGrade('Sohag')">Explore Grades</button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon"></div>
+                <h3>WE School - Qena</h3>
+                <p><strong>Governorate:</strong> Qena</p>
+                <button onclick="chooseGrade('Qena')">Explore Grades</button>
+            </div>
+            <div class="card">
+                <div class="card-icon"></div>
+                <h3>WE School - Sharqia</h3>
+                <p><strong>Governorate:</strong> Sharqia</p>
+                <button onclick="chooseGrade('Sharqia')">Explore Grades</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2025 WE Project Hub. All rights reserved. | Contact: info@weprojecthub.com
+    </footer>
+
+    <script>
+        function chooseGrade(school) {
+            // تخزين المدرسة المختارة في localStorage مؤقتًا
+            localStorage.setItem("selectedSchool", school);
+            // الانتقال لصفحة اختيار الصفوف
+            window.location.href = "grades.html";
+        }
+    </script>
+
+
+</body>
+
+</html> صفحه ال student ,
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students - WE Project Hub</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f7f4fb;
+            color: #222;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #6a1b9a;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        header img {
+            height: 50px;
+        }
+
+        h1 {
+            margin-left: 15px;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        h2 {
+            color: #4a148c;
+            margin-bottom: 20px;
+        }
+
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .student-card {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 6px 16px rgba(106, 27, 154, 0.15);
+            padding: 20px;
+            border: 2px solid #ba68c8;
+
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .student-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 24px rgba(106, 27, 154, 0.25);
+        }
+
+        .student-card h4 {
+            color: #6a1b9a;
+            margin-bottom: 10px;
+        }
+
+        .student-card p {
+            margin-bottom: 8px;
+            color: #444;
+        }
+
+        .student-card a {
+            color: #6a1b9a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .student-card a:hover {
+            text-decoration: underline;
+        }
+
+        .back-btn {
+            background-color: #6a1b9a;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            margin-top: 30px;
+        }
+
+        .back-btn:hover {
+            background-color: #4a148c;
+        }
+
+        footer {
+            background-color: #6a1b9a;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div style="display:flex; align-items:center;">
+            <img src="logo.svg" alt="WE Project Hub Logo">
+            <h1>WE Project Hub</h1>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 id="pageTitle"></h2>
+        <div class="students-grid" id="studentsContainer"></div>
+        <button class="back-btn" onclick="goBack()">← Back to Grades</button>
+    </div>
+
+    <footer>
+        &copy; 2025 WE Project Hub. All rights reserved.
+    </footer>
+
+    <script>
+
+        const school = localStorage.getItem("selectedSchool");
+        const grade = localStorage.getItem("selectedGrade");
+        const gradeNames = { first: "First Year", second: "Second Year", third: "Third Year" };
+
+        document.getElementById("pageTitle").textContent = `${school} - ${gradeNames[grade]}`;
+
+        const container = document.getElementById("studentsContainer");
+        const projects = JSON.parse(localStorage.getItem("projects") || "[]");
+
+        // تصفية المشاريع بناءً على المدرسة والصف
+        const filtered = projects.filter(p =>
+            p.school.toLowerCase() === school.toLowerCase() &&
+            p.grade.toLowerCase() === grade.toLowerCase()
+        );
+
+        if (filtered.length === 0) {
+            container.innerHTML = "<p style='text-align:center;color:#666;'>No projects found for this grade.</p>";
+        } else {
+            filtered.forEach(p => {
+                const card = document.createElement("div");
+                card.className = "student-card";
+                card.innerHTML = `
+    <div style="display: flex; align-items: center; gap: 15px;">
+        <div style="flex: 1;">
+            <h4>${p.studentName}</h4>
+            <p><strong>Project:</strong> ${p.projectName}</p>
+            <p><strong>Category:</strong> ${p.category}</p>
+            <p><strong>Description:</strong> ${p.description}</p>
+            <p><strong>GitHub:</strong> <a href="${p.github}" target="_blank">${p.github}</a></p>
+        </div>
+        <div style="width: 100px; height: 100px; border-radius: 10px; overflow: hidden; border: 2px solid #ba68c8; box-shadow: 0 0 10px rgba(186,104,200,0.3);">
+            <img src="${p.image ? p.image : 'https://via.placeholder.com/100x100/ba68c8/ffffff?text=No+Image'}" 
+                alt="Project Image" 
+                style="width:100%;height:100%;object-fit:cover;">
+        </div>
+    </div>
+`;
+
+                container.appendChild(card);
+            });
+        }
+
+        function goBack() {
+            window.location.href = "grades.html";
+        }
+    </script>
+</body>
+
+</html> صفحه الstudents ,body {
+font-family: Arial;
+background: #f9f9f9;
+color: #003366;
+margin: 0;
+padding: 0;
+}
+
+.container {
+max-width: 900px;
+margin: 20px auto;
+padding: 20px;
+text-align: center;
+}
+
+.logo {
+width: 120px;
+margin-bottom: 10px;
+}
+
+h1 {
+margin-bottom: 20px;
+}
+
+.btn {
+display: inline-block;
+padding: 10px 20px;
+margin: 10px;
+background-color: #6a1b9a;
+color: #fff;
+text-decoration: none;
+border-radius: 8px;
+transition: 0.3s;
+}
+
+.btn:hover {
+background-color: #4a148c;
+}
+
+.cards {
+display: flex;
+flex-wrap: wrap;
+gap: 15px;
+
+justify-content: center;
+}
+
+.card {
+background: #e6f0ff;
+border: 1px solid #003366;
+padding: 15px;
+border-radius: 10px;
+width: 250px;
+cursor: pointer;
+transition: 0.3s;
+}
+
+.card:hover {
+background: #cce0ff;
+}
+
+#detailsPanel button {
+margin: 5px;
+padding: 8px 12px;
+border-radius: 8px;
+border: 1px solid #003366;
+background: #135dcd;
+cursor: pointer;
+}
+
+#detailsPanel button:hover {
+background: #e18421;
+}
+
+
+
+
+
+
+
+/* ستايل عام للكونتينر */
+.container {
+max-width: 400px;
+margin: 40px auto;
+padding: 20px 30px;
+background: #f9f9f9;
+border-radius: 12px;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* اللوجو */
+.logo {
+display: block;
+margin: 0 auto 20px;
+width: 120px;
+}
+
+/* العنوان */
+h1,
+h2 {
+text-align: center;
+color: #333;
+margin-bottom: 20px;
+}
+
+/* Inputs و select */
+input[type="text"],
+input[type="password"],
+input[type="url"],
+select {
+width: 100%;
+padding: 12px 15px;
+margin-bottom: 15px;
+border: 1.8px solid #ccc;
+border-radius: 8px;
+font-size: 1rem;
+transition: border-color 0.3s ease, box-shadow 0.3s ease;
+box-sizing: border-box;
+}
+
+/* تأثير عند التركيز */
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="url"]:focus,
+select:focus {
+border-color: #007bff;
+box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+outline: none;
+}
+
+/* زرار اللوجين وزرار إضافة المشروع */
+button {
+width: 100%;
+padding: 12px;
+background-color: #007bff;
+border: none;
+border-radius: 8px;
+color: white;
+font-size: 1.1rem;
+cursor: pointer;
+transition: background-color 0.3s ease;
+font-weight: 600;
+}
+
+/* تأثير عند تمرير الفأرة على الزر */
+button:hover {
+box-shadow: 0 4px 12px #82beff;
+
+background-color: #0056b3;
+}
+
+/* شكل الـ form */
+form {
+margin-top: 15px;
+}
+
+/* رسائل الخطأ أو التنبيهات ممكن تضيفها بعدين */
+
+
+
+
+.card {
+color: #ffffff;
+cursor: pointer;
+border: 2px solid #ccc;
+padding: 35px;
+margin: 40px auto;
+border-radius: 8px;
+box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+background-color: #0d437d;
+transition: box-shadow 0.3s ease;
+width: 25%;
+}
+
+.card:hover {
+background-color: #0056b3;
+
+box-shadow: 0 4px 12px #82beff;
+} صفجه الstyle, // // let projectsData = [];
+
+
+
+let projectsData = [];
+let selectedSchoolIdx = null;
+let selectedClassIdx = null;
+
+// تحميل البيانات من JSON
+async function loadProjects() {
+const res = await fetch('data.json');
+projectsData = await res.json();
+showSchools(); // عرض المدارس عند تحميل الصفحة
+}
+
+// تسجيل الدخول
+function login() {
+const username = document.getElementById('username').value.trim();
+const password = document.getElementById('password').value.trim();
+
+if (username === 'admin' && password === '1234') {
+document.getElementById('loginForm').style.display = 'none';
+document.getElementById('adminPanel').style.display = 'block';
+showSchools();
+} else {
+alert('Username or password incorrect!');
+}
+}
+
+// عرض كروت المدارس
+function showSchools() {
+selectedSchoolIdx = null;
+selectedClassIdx = null;
+
+// إظهار صفحة المدارس وإخفاء الصفحات الأخرى
+document.getElementById('schoolsPage').style.display = 'block';
+document.getElementById('classesPage').style.display = 'none';
+document.getElementById('classDetailsPage').style.display = 'none';
+
+const container = document.getElementById('schoolsPage');
+container.innerHTML = '';
+
+projectsData.forEach((school, idx) => {
+const card = document.createElement('div');
+card.className = 'card';
+card.textContent = school.school;
+card.onclick = () => {
+selectedSchoolIdx = idx;
+showClasses(idx);
+};
+container.appendChild(card);
+});
+}
+
+// عرض الصفوف الخاصة بالمدرسة المحددة
+function showClasses(schoolIdx) {
+selectedClassIdx = null;
+
+document.getElementById('schoolsPage').style.display = 'none';
+document.getElementById('classesPage').style.display = 'block';
+document.getElementById('classDetailsPage').style.display = 'none';
+
+const classesContainer = document.getElementById('classesContainer');
+classesContainer.innerHTML = '';
+
+const classes = projectsData[schoolIdx].classes;
+classes.forEach((cls, idx) => {
+const classCard = document.createElement('div');
+classCard.className = 'card';
+classCard.style.border = '1px solid #007bff';
+classCard.style.backgroundColor = '#fee9ffff';
+classCard.style.cursor = 'pointer';
+classCard.style.padding = '10px';
+classCard.style.margin = '10px 0';
+classCard.style.borderRadius = '6px';
+
+classCard.textContent = cls.className;
+classCard.onclick = () => {
+selectedClassIdx = idx;
+showClassDetails(schoolIdx, idx);
+};
+classesContainer.appendChild(classCard);
+});
+}
+
+// عرض تفاصيل الصف (طلاب + مشاريع)
+function showClassDetails(schoolIdx, classIdx) {
+document.getElementById('schoolsPage').style.display = 'none';
+document.getElementById('classesPage').style.display = 'none';
+document.getElementById('classDetailsPage').style.display = 'block';
+
+const container = document.getElementById('classDetailsContainer');
+container.innerHTML = '';
+
+const cls = projectsData[schoolIdx].classes[classIdx];
+
+cls.students.forEach(student => {
+const studentCard = document.createElement('div');
+studentCard.style.border = '1px solid #ddd';
+studentCard.style.padding = '10px';
+studentCard.style.margin = '10px 0';
+studentCard.style.borderRadius = '6px';
+studentCard.style.boxShadow = '0 1px 3px rgba(0,0,0,0.1)';
+
+let projectsHTML = '';
+cls.projects.forEach(project => {
+projectsHTML += `
+<h4>${project.projectName} (${project.category})</h4>
+<p>${project.description}</p>
+<a href="${project.github}" target="_blank">GitHub Link</a>
+`;
+});
+
+studentCard.innerHTML = `<strong>${student}</strong>${projectsHTML}`;
+container.appendChild(studentCard);
+});
+}
+
+// أزرار الرجوع للمدارس أو الصفوف
+function goBackToSchools() {
+showSchools();
+}
+
+function goBackToClasses() {
+if (selectedSchoolIdx !== null) {
+showClasses(selectedSchoolIdx);
+}
+}
+
+// إضافة مشروع جديد (مؤقتًا - غير محفوظ في ملف JSON)
+function addProject(event) {
+event.preventDefault();
+
+const schoolName = document.getElementById('school').value.trim();
+const className = document.getElementById('class').value.trim();
+const projectName = document.getElementById('projectName').value.trim();
+const category = document.getElementById('category').value;
+const description = document.getElementById('description').value.trim();
+const github = document.getElementById('github').value.trim();
+
+if (!schoolName || !className || !projectName || !category || !description || !github) {
+alert('Please fill in all fields!');
+return;
+}
+
+// البحث عن المدرسة أو إضافتها إذا مش موجودة
+let school = projectsData.find(s => s.school.toLowerCase() === schoolName.toLowerCase());
+if (!school) {
+school = { school: schoolName, classes: [] };
+projectsData.push(school);
+}
+
+// البحث عن الصف داخل المدرسة أو إضافته
+let cls = school.classes.find(c => c.className.toLowerCase() === className.toLowerCase());
+if (!cls) {
+cls = { className: className, students: [], projects: [] };
+school.classes.push(cls);
+}
+
+// إضافة المشروع الجديد
+cls.projects.push({
+projectName,
+category,
+description,
+github
+});
+
+alert('Project added successfully!');
+
+// تنظيف الفورم
+event.target.reset();
+
+// تحديث العرض حسب المكان اللي انت فيه
+if (selectedSchoolIdx !== null) {
+showClasses(selectedSchoolIdx);
+} else {
+showSchools();
+}
+}
+
+window.onload = loadProjects;
+كود الscript ,
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Grade - WE Project Hub</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(120deg, #ede7f6, #f3e5f5);
+            margin: 0;
+            padding: 0;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: #6a1b9a;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        header img {
+            height: 50px;
+        }
+
+        h1 {
+            margin-left: 15px;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 1000px;
+            margin: 50px auto;
+            text-align: center;
+        }
+
+        h2 {
+            color: #4a148c;
+            margin-bottom: 30px;
+        }
+
+        .grades {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .grade-card {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(106, 27, 154, 0.15);
+            padding: 30px 40px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .grade-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(106, 27, 154, 0.25);
+        }
+
+        .grade-card h3 {
+            color: #6a1b9a;
+            font-size: 1.4rem;
+        }
+
+        .back-btn {
+            background-color: #6a1b9a;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            margin-top: 40px;
+        }
+
+        .back-btn:hover {
+            background-color: #4a148c;
+        }
+
+        footer {
+            background-color: #6a1b9a;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div style="display:flex; align-items:center;">
+            <img src="logo.svg" alt="WE Project Hub Logo">
+            <h1>WE Project Hub</h1>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 id="schoolName"></h2>
+        <div class="grades">
+            <div class="grade-card" onclick="openGrade('first')">
+                <h3>First Year</h3>
+            </div>
+            <div class="grade-card" onclick="openGrade('second')">
+                <h3>Second Year</h3>
+            </div>
+            <div class="grade-card" onclick="openGrade('third')">
+                <h3>Third Year</h3>
+            </div>
+        </div>
+        <button class="back-btn" onclick="goBack()">← Back to Schools</button>
+    </div>
+
+    <footer>
+        &copy; 2025 WE Project Hub. All rights reserved.
+    </footer>
+
+    <script>
+        // قراءة اسم المدرسة من localStorage
+        const school = localStorage.getItem("selectedSchool");
+        document.getElementById("schoolName").textContent = `Select Grade - ${school} School`;
+
+        function openGrade(grade) {
+            // تخزين الصف والانتقال لصفحة الطلاب
+            localStorage.setItem("selectedGrade", grade);
+            window.location.href = "students.html";
+        }
+
+        function goBack() {
+            window.location.href = "student.html";
+        }
+    </script>
+</body>
+
+</html> كود الgrades ,
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Project - WE Project Hub</title>
+    <style>
+        body {
+            font-family: "Poppins", Arial, sans-serif;
+            background: linear-gradient(120deg, #ede7f6, #f3e5f5);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(106, 27, 154, 0.2);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            text-align: center;
+            color: #4a148c;
+            margin-bottom: 20px;
+        }
+
+        input,
+        select,
+        textarea,
+        button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        button {
+            background-color: #6a1b9a;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #8e24aa;
+        }
+
+        .image-preview {
+            width: 100%;
+            height: 220px;
+            border: 2px dashed #ba68c8;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8e24aa;
+            background-color: #f3e5f5;
+            font-size: 14px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .image-preview:hover {
+            background-color: #ede7f6;
+        }
+
+        .image-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .btns {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .cancel {
+            background-color: #9e9e9e;
+        }
+
+        .cancel:hover {
+            background-color: #757575;
+        }
+
+        .logo {
+            width: 70px;
+            display: block;
+            margin: 0 auto 10px auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <img src="logo.svg" alt="WE Project Hub Logo" class="logo">
+        <h1>✏️ Edit Project</h1>
+
+        <form id="editForm" onsubmit="saveChanges(event)">
+            <select id="school" required>
+                <option value="">Select School</option>
+                <option value="Cairo">Cairo</option>
+                <option value="Alexandria">Alexandria</option>
+                <option value="Assiut">Assiut</option>
+                <option value="Minya">Minya</option>
+                <option value="Qena">Qena</option>
+                <option value="anta">Tanta</option>
+                <option value="Sohag">Sohag</option>
+                <option value="Sharqia">Sharqia</option>
+            </select>
+            <select id="grade" required>
+                <option value="">Select Grade</option>
+                <option value="first">First Year</option>
+                <option value="second">Second Year</option>
+                <option value="third">Third Year</option>
+            </select>
+            <input type="text" id="studentName" placeholder="Student Name" required>
+            <input type="text" id="projectName" placeholder="Project Name" required>
+            <select id="category" required>
+                <option value="">Select Category</option>
+                <option value="Software">Software</option>
+                <option value="Hardware">Hardware</option>
+            </select>
+            <textarea id="description" placeholder="Description" required></textarea>
+            <input type="url" id="github" placeholder="GitHub Link" required>
+
+            <label class="image-preview" id="imagePreview" for="imageInput">
+                Click to change project image 💜
+            </label>
+            <input type="file" id="imageInput" accept="image/*" style="display:none;">
+
+            <div class="btns">
+                <button type="submit">💾 Save Changes</button>
+                <button type="button" class="cancel" onclick="cancelEdit()">❌ Cancel</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        let uploadedImage = "";
+        const index = localStorage.getItem("editIndex");
+        const projects = JSON.parse(localStorage.getItem("projects") || "[]");
+        const project = projects[index];
+
+        // تحميل البيانات القديمة في الفورم
+        window.onload = function () {
+            if (!project) {
+                alert("⚠️ No project selected!");
+                window.location.href = "admin.html";
+                return;
+            }
+
+            document.getElementById('school').value = project.school;
+            document.getElementById('grade').value = project.grade;
+            document.getElementById('studentName').value = project.studentName;
+            document.getElementById('projectName').value = project.projectName;
+            document.getElementById('category').value = project.category;
+            document.getElementById('description').value = project.description;
+            document.getElementById('github').value = project.github;
+
+            if (project.image) {
+                document.getElementById('imagePreview').innerHTML =
+                    `<img src="${project.image}" alt="Project Image">`;
+                uploadedImage = project.image;
+            }
+        };
+
+        // تغيير الصورة
+        document.getElementById('imageInput').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (evt) {
+                    uploadedImage = evt.target.result;
+                    document.getElementById('imagePreview').innerHTML =
+                        `<img src="${uploadedImage}" alt="Project Image">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // حفظ التعديلات
+        function saveChanges(e) {
+            e.preventDefault();
+
+            projects[index] = {
+                school: document.getElementById('school').value,
+                grade: document.getElementById('grade').value,
+                studentName: document.getElementById('studentName').value,
+                projectName: document.getElementById('projectName').value,
+                category: document.getElementById('category').value,
+                description: document.getElementById('description').value,
+                github: document.getElementById('github').value,
+                image: uploadedImage
+            };
+
+            localStorage.setItem('projects', JSON.stringify(projects));
+            alert("✅ Project updated successfully!");
+            localStorage.removeItem("editIndex");
+            window.location.href = "admin.html";
+        }
+
+        // إلغاء التعديل
+        function cancelEdit() {
+            if (confirm("❓ Are you sure you want to cancel your changes?")) {
+                window.location.href = "admin.html";
+            }
+        }
+    </script>
+</body>
+
+</html> كود
+ [
+
+
+{
+"school": "WE School Cairo",
+"classes": [
+{
+"className": "1st Grade",
+"students": [
+"Ahmed",
+"Mona",
+"Sara"
+],
+"projects": [
+{
+"projectName": "Smart Robot",
+"category": "Software",
+"description": "Robot controlled by AI",
+"github": "https://github.com/example/smart-robot"
+}
+]
+},
+{
+"className": "2nd Grade",
+"students": [
+"Ali",
+"Laila",
+"Omar"
+],
+"projects": [
+{
+"projectName": "AI App",
+"category": "Software",
+"description": "Mobile app using AI",
+"github": "https://github.com/example/ai-app"
+}
+]
+}
+]
+},
+{
+"school": "WE School Alexandria",
+"classes": [
+{
+"className": "3nd Grade",
+"students": [
+"loka",
+"salma",
+"Omar"
+],
+"projects": [
+{
+"projectName": "AI App",
+"category": "Software",
+"description": "Mobile app using AI",
+"github": "https://github.com/example/ai-app"
+}
+]
+},
+{
+"className": "1st Grade",
+"students": [
+"Hana",
+"Omar",
+"Yara"
+],
+"projects": [
+{
+"projectName": "Solar Car",
+"category": "Hardware",
+"description": "Car powered by solar energy",
+"github": "https://github.com/example/solar-car"
+}
+]
+}
+]
+},
+{
+"school": "WE School Giza",
+"classes": [
+{
+"className": "1st Grade",
+"students": [
+"Khaled",
+"Nada",
+"Sara"
+],
+"projects": [
+{
+"projectName": "Smart Lamp",
+"category": "Hardware",
+"description": "Lamp controlled by mobile app",
+"github": "https://github.com/example/smart-lamp"
+}
+]
+},{
+"className": "2nd Grade",
+"students": [
+"Ali",
+"Laila",
+"Omar"
+],
+"projects": [
+{
+"projectName": "AI App",
+"category": "Software",
+"description": "Mobile app using AI",
+"github": "https://github.com/example/ai-app"
+}
+]
+},{
+"className": "3nd Grade",
+"students": [
+"ahmed",
+"lolo",
+"besho"
+],
+"projects": [
+{
+"projectName": "AI App",
+"category": "Software",
+"description": "Mobile app using AI",
+"github": "https://github.com/example/ai-app"
+}
+]
+}
+]
+},
+{
+"school": "WE School Mansoura",
+"classes": [
+{
+"className": "1st Grade",
+"students": [
+"Mina",
+"Salma",
+"Tamer"
+],
+"projects": [
+{
+"projectName": "AI Chatbot",
+"category": "Software",
+"description": "Chatbot for school website",
+"github": "https://github.com/example/ai-chatbot"
+}
+]
+},{
+"className": "2nd Grade",
+"students": [
+"Ali",
+"Laila",
+"Omar"
+],
+"projects": [
+{
+"projectName": "AI App",
+"category": "Software",
+"description": "Mobile app using AI",
+"github": "https://github.com/example/ai-app"
+}
+]
+},{
+"className": "3nd Grade",
+"students": [
+"mona",
+"hesham",
+"Omar"
+],
+"projects": [
+{
+"projectName": "AI App",
+"category": "Software",
+"description": "Mobile app using AI",
+"github": "https://github.com/example/ai-app"
+}
+]
+}
+]
+},
+{
+"school": "WE School Mansoura",
+"classes": [
+{
+"className": "3st Grade",
+"students": [
+"Mina",
+"Salma",
+"Tamer"
+],
+"projects": [
+{
+"projectName": "AI Chatbot",
+"category": "Software",
+"description": "Chatbot for school website",
+"github": "https://github.com/example/ai-chatbot"
+}
+]
+},{
+"className": "2nd Grade",
+"students": [
+"Ali",
+"Laila",
+"Omar"
+],
+"projects": [
+{
+"projectName": "AI App",
+"category": "Software",
+"description": "Mobile app using AI",
+"github": "https://github.com/example/ai-app"
+}
+]
+},{
+"className": "3nd Grade",
+"students": [
+"Alia",
+"hala",
+"asmaa"
+],
+"projects": [
+{
+"projectName": "AI App",
+"category": "Software",
+"description": "Mobile app using AI",
+"github": "https://github.com/example/ai-app"
+}
+]
+}
+]
+},
+{
+"school": "WE School Mansoura",
+"classes": [
+{
+"className": "3st Grade",
+"students": [
+"Mina",
+"Salma",
+"Tamer"
+],
+"projects": [
+{
+"projectName": "AI Chatbot",
+"category": "Software",
+"description": "Chatbot for school website",
+"github": "https://github.com/example/ai-chatbot"
+}
+]
+}
+]
+},
+{
+"school": "WE School Mansoura",
+"classes": [
+{
+"className": "2st Grade",
+"students": [
+"alaa",
+"ahmed",
+"mohammed"
+],
+"projects": [
+{
+"projectName": "AI Chatbot",
+"category": "Software",
+"description": "Chatbot for school website",
+"github": "https://github.com/example/ai-chatbot"
+}
+]
+}
+]
+},
+{
+"school": "WE School Mansoura",
+"classes": [
+{
+"className": "3st Grade",
+"students": [
+"lamar",
+"radwa",
+"malak"
+],
+"projects": [
+{
+"projectName": "AI Chatbot",
+"category": "Software",
+"description": "Chatbot for school website",
+"github": "https://github.com/example/ai-chatbot"
+}
+]
+}
+]
+},
+{
+"school": "WE School qena",
+"classes": [
+{
+"className": "1st Grade",
+"students": [
+"nada",
+"menna",
+"malak"
+],
+"projects": [
+{
+"projectName": "AI Chatbot",
+"category": "Software",
+"description": "Chatbot for school website",
+"github": "https://github.com/example/ai-chatbot"
+}
+]
+},{
+"className": "2nd Grade",
+"students": [
+"Ali",
+"Laila",
+"Omar"
+],
+"projects": [
+{
+"projectName": "AI App",
+"category": "Software",
+"description": "Mobile app using AI",
+"github": "https://github.com/example/ai-app"
+}
+]
+},{
+"className": "3nd Grade",
+"students": [
+"Ali",
+"Laila",
+"Omar"
+],
+"projects": [
+{
+"projectName": "AI App",
+"category": "Software",
+"description": "Mobile app using AI",
+"github": "https://github.com/example/ai-app"
+}
+]
+}
+]
+}
+] 
